@@ -7,7 +7,7 @@ import { bindHeader, bindHero, observeEntries } from "./exhibit";
 // The pre-rendered landing page needs only native controls and ordinary links.
 // Dev, interactive routes and client-side navigation still use the React app.
 if (
-  location.pathname === "/" &&
+  location.pathname === import.meta.env.BASE_URL &&
   document.querySelector("#root[data-route=''] .hero")
 ) {
   bindHeader();

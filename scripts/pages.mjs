@@ -7,7 +7,7 @@ const origin =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : "");
-const host = origin ? new URL(origin).origin : "";
+const host = origin ? origin.replace(/\/+$/, "") : "";
 const base = fs.readFileSync("dist/index.html", "utf8");
 const data = JSON.parse(fs.readFileSync("src/collection.json", "utf8"));
 const routes = [
@@ -83,7 +83,7 @@ fs.writeFileSync(
     "",
     base.replace(
       "</head>",
-      '<link rel="preload" as="image" fetchpriority="high" media="(max-width:799px)" href="/portrait.webp"></head>',
+      '<link rel="preload" as="image" fetchpriority="high" media="(max-width:799px)" href="' + (process.env.BASE_PATH || "/") + 'portrait.webp"></head>',
     ),
   ),
 );

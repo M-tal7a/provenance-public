@@ -5,7 +5,7 @@ export type Artifact = (typeof exported)[number];
 export const paths = geo;
 export const objectUrl = (id: number) => "/artifact/" + id;
 export const photo = (id: number, large = false) =>
-  "/art/" + id + (large ? "-large" : "") + ".webp";
+  import.meta.env.BASE_URL + "art/" + id + (large ? "-large" : "") + ".webp";
 export const periods = [
   [
     "Early Dynastic Period",

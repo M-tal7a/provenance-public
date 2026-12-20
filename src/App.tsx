@@ -50,7 +50,7 @@ const nav = [
 function Brand() {
   return (
     <Link to="/" className="brand">
-      <img width="36" height="36" src="/mark.svg" alt="" />
+      <img width="36" height="36" src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
       PROVENANCE
     </Link>
   );
@@ -216,7 +216,7 @@ function Hero() {
     >
       <div className="heroArt">
         <picture className="current">
-          <source media="(max-width: 799px)" srcSet="/portrait.webp" />
+          <source media="(max-width: 799px)" srcSet={import.meta.env.BASE_URL + "portrait.webp"} />
           <ImageArt o={o} large eager />
         </picture>
       </div>

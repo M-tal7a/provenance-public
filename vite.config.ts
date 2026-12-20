@@ -8,6 +8,7 @@ const site =
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : "");
 export default defineConfig({
+  base: process.env.BASE_PATH || "/",
   build: {
     rollupOptions: {
       output: {
@@ -23,7 +24,7 @@ export default defineConfig({
     {
       name: "public-metadata",
       transformIndexHtml(html) {
-        const origin = site ? new URL(site).origin : "";
+        const origin = site ? site.replace(/\/+$/, "") : "";
         return html
           .replaceAll("__SITE__", origin)
           .replace(

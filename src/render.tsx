@@ -4,7 +4,7 @@ import { App, Boundary } from "./App";
 export function render(path: string) {
   return renderToString(
     <Boundary>
-      <StaticRouter location={path}>
+      <StaticRouter basename={import.meta.env.BASE_URL} location={import.meta.env.BASE_URL.replace(/\/$/, "") + path}>
         <App />
       </StaticRouter>
     </Boundary>,

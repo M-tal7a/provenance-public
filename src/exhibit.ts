@@ -96,7 +96,7 @@ export function bindHero() {
     if (next === 0) {
       const source = document.createElement("source");
       source.media = "(max-width:799px)";
-      source.srcset = "/portrait.webp";
+      source.srcset = import.meta.env.BASE_URL + "portrait.webp";
       picture.prepend(source);
     }
     image.src = slide.image;
