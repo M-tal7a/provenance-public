@@ -1,0 +1,7 @@
+.cache
+docs
+releases
+tests
+.env*
+node_modules
+dist
